@@ -17,6 +17,14 @@ class Channel {
     );
   }
 
+  factory Channel.fromJson(Map<String, dynamic> map) {
+    return Channel(
+      id: map['id'],
+      channelNumber: map['channel_number'],
+      channelContentId: map['channel_content_id'],
+    );
+  }
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'channel_number': channelNumber,

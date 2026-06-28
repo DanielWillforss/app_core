@@ -37,6 +37,21 @@ class Fixture {
     );
   }
 
+  factory Fixture.fromJson(Map<String, dynamic> map) {
+    return Fixture(
+      id: map['id'],
+      fixtureTypeId: map['fixture_type_id'],
+      name: map['name'],
+      manufacturerId: map['manufacturer_id'],
+      powerUsageWatt: map['power_usage_watt'],
+      powerConnectorId: map['power_connector_id'],
+      hasPowerLink: map['has_power_link'],
+      modes: (map['modes'] as List)
+          .map((mode) => Mode.fromJson(mode as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'fixture_type_id': fixtureTypeId,
@@ -47,4 +62,6 @@ class Fixture {
     'has_power_link': hasPowerLink,
     'modes': modes.map((mode) => mode.toJson()).toList(),
   };
+
+  
 }
